@@ -1,0 +1,29 @@
+name: air_quality
+version: "1.0.0"
+profile: air_quality
+
+flags:
+  send_anonymous_usage_stats: false
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  air_quality:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  air_quality:
+    +schema: staging
+    locations:
+      +column_types:
+        location_id: integer
+        latitude: numeric
+        longitude: numeric

@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: locations
+    description: จังหวัด/เมืองที่ติดตาม (แก้ไฟล์ CSV เพื่อเพิ่มเมือง)
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+
+models:
+  - name: stg_air_quality
+    columns:
+      - name: location_id
+        data_tests: [not_null]
+      - name: observed_at
+        data_tests: [not_null]
+  - name: stg_weather
+    columns:
+      - name: location_id
+        data_tests: [not_null]
+      - name: observed_at
+        data_tests: [not_null]
+  - name: fct_air_quality_hourly
+    description: ข้อมูลคุณภาพอากาศและสภาพอากาศรายชั่วโมง
+    columns:
+      - name: location_id
+        data_tests: [not_null]
+      - name: observed_at
+        data_tests: [not_null]
+  - name: agg_air_quality_daily
+    description: สรุปรายวันพร้อมระดับคุณภาพอากาศ
+    columns:
+      - name: local_date
+        data_tests: [not_null]
