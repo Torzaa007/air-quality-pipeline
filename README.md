@@ -93,7 +93,13 @@ docs/                  คู่มือเรียนรู้และคู
 select * from ml.model_metrics order by trained_at desc limit 5;
 ```
 
-ใส่ภาพหน้าจอ Airflow (Graph view) และ dashboard ไว้ตรงนี้
+### Airflow DAG
+
+![Airflow DAG overview](docs/images/airflow-dag.png)
+
+### Metabase dashboard
+
+![Metabase dashboard](docs/images/dashboard.png)
 
 ## ข้อจำกัด
 
