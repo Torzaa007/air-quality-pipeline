@@ -9,7 +9,8 @@ VENV = "/opt/pipeline-venv/bin"
 PIPELINE_ENV = "cd /opt/project/pipeline && "
 DBT = (
     f"{VENV}/dbt build --project-dir /opt/project/dbt --profiles-dir /opt/project/dbt "
-    "--target-path /tmp/dbt-target --log-path /tmp/dbt-logs"
+    "--target-path /tmp/dbt-target --log-path /tmp/dbt-logs "
+    "--no-partial-parse"  # ไม่ใช้ cache เพื่อกัน cache เสีย ช้าลงประมาณ 1 วินาที
 )
 
 with DAG(
